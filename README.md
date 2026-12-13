@@ -57,6 +57,25 @@ Agent 会结合镜头切点、入场节奏、声音能量和画面结构，整�
 
 ---
 
+## 真实拆解示例（已脱敏）
+
+下面两份示例均由本工具链 `v2.1.1` 在真实样本上重跑实测生成，已移除原片画面、原文案、账号身份与链接，仅保留量化结构、节奏与声学数据：
+
+| 示例 | 样本规模 | 包含内容 | 完整报告 |
+| :--- | :--- | :--- | :--- |
+| **单视频拆解** | 1 条 02:45 知识科普片（25 fps） | 节奏表、音频表、72 处独立音效表、风格总结、前 45 秒原生帧率取证 | [查看完整报告](examples/video_sample/README.md) |
+| **多账号拆解** | 4 组同赛道账号 · 共 341 条作品 | 内容分布、单条表现与中位倍数、选题爆款率归因与低效反例 | [查看完整报告](examples/account_sample/README.md) |
+
+**单视频节奏与运动图谱预览**（[看完整 4 维拆解 + 3 轨音频音效图](examples/video_sample/README.md)）：
+
+![单视频节奏与运动图谱](examples/video_sample/assets/rhythm_map.png)
+
+**多账号横向画像对比预览**（[看完整 341 条样本分析 + 选题爆款率图](examples/account_sample/README.md)）：
+
+![多账号横向画像对比](examples/account_sample/assets/account_matrix.png)
+
+---
+
 ## 怎么开始？
 
 你不需要背命令行。把仓库克隆到本地后，让能访问本项目的 Agent 按 [Agent 使用说明](SKILL.md) 自检并配好环境即可开始。
@@ -75,12 +94,10 @@ Agent 会结合镜头切点、入场节奏、声音能量和画面结构，整�
 | **完整单视频拆解与账号拆解** | 开源引擎 [rea-video](https://github.com/JuneYaooo/rea-video)（在线链接与持久登录需可选 `[browser]` 扩展） | `rea-studio doctor` 自动检测并提示安装 |
 | **进阶视频制作组件（实验性）** | Node.js + npm（见 [studio_kit/](studio_kit/README.md)） | 独立附带，按需试用，不影响拆解功能 |
 
-> 脱敏后的完整实片拆解示例报告正在准备中，后续将补充至 `examples/` 目录供直接预览。
-
 ---
 
 <div align="center">
 
-[Agent 使用说明](SKILL.md) · [视频制作工具箱](studio_kit/README.md) · [MIT 许可](LICENSE)
+[单视频示例](examples/video_sample/README.md) · [多账号示例](examples/account_sample/README.md) · [Agent 使用说明](SKILL.md) · [视频制作工具箱](studio_kit/README.md) · [MIT 许可](LICENSE)
 
 </div>
