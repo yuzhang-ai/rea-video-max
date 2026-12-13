@@ -1,0 +1,25 @@
+{
+  "name": "video-rea-studio-episode-template",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Standalone Remotion episode scaffold for Video-REA-Studio (30 fps default, zero external node_modules coupling).",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "render": "remotion render src/index.ts EpisodeStarter out/episode.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.473",
+    "@remotion/cli": "4.0.473",
+    "@remotion/media-utils": "4.0.473",
+    "@remotion/renderer": "4.0.473",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.473"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/web": "0.0.166",
+    "typescript": "5.9.3"
+  }
+}

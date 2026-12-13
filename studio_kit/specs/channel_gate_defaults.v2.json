@@ -1,0 +1,80 @@
+{
+  "schema_version": "channel_gate_defaults_v2",
+  "scope": "open_source_generic_defaults",
+  "description": "Brand-agnostic engineering & QA bottom-line defaults for Video-REA-Studio production kits. Override per-creator brand constants in a private profile JSON outside the public repo.",
+  "video": {
+    "resolution": [1920, 1080],
+    "default_fps": 30,
+    "allow_per_episode_fps": [25, 30, 60],
+    "native_fps_lock_for_deconstruction": true
+  },
+  "typography_and_layout": {
+    "min_info_font_px_1080p": 26,
+    "min_secondary_font_px_1080p": 20,
+    "subtitle_max_visual_chars": 16,
+    "subtitle_safe_bottom_px": 116,
+    "mobile_preview_size": [640, 360],
+    "allow_decorative_micro_text_only_when_blurred_or_dark": true,
+    "highlight_multiply_hex": "#FCF902",
+    "highlight_display_hex": "#CAC802"
+  },
+  "cuts_and_motion": {
+    "default_cut_type": "hard_cut",
+    "contrast_fast_cut_min_s": 0.45,
+    "same_luminance_shell_fast_flash_min_s": 0.20,
+    "max_oscillation_hz": 1.3,
+    "static_ratio_mode": "diagnostic_only",
+    "bc58_bg_shimmer_mad_max": 1.5,
+    "container_min_scale_invariant": 1.0,
+    "tail_completion_min_opacity": 0.80,
+    "tail_completion_margin_frames": 3,
+    "max_edge_direction_reversals_on_pure_zoom": 0
+  },
+  "assets_and_capture": {
+    "default_web_capture_scale": 2,
+    "deep_zoom_web_capture_scale": 4,
+    "max_upscale_ratio_b11": 1.5,
+    "max_screen_recording_zoom_b11": 1.35,
+    "require_true_native_px_in_manifest": true,
+    "require_cc_by_attribution_export": true,
+    "forbid_ai_gen_on_text_closeup_props": true
+  },
+  "audio": {
+    "production_target_lufs": -14.0,
+    "production_target_true_peak_dbtp": -1.7,
+    "gate_lufs_range": [-15.5, -13.0],
+    "gate_true_peak_max_dbfs": -1.5,
+    "av_delta_max_s": 0.05,
+    "bgm_coverage_target_ratio": [0.33, 0.37],
+    "bgm_vocal_duck_db_range": [13.0, 20.0],
+    "bgm_vocal_pocket_eq": "equalizer=f=1500:t=o:w=3:g=-6",
+    "bgm_step_jump_max": 0,
+    "forbid_hiss_white_noise_sfx": true,
+    "ending_drain_min_s": 2.5,
+    "ending_last_line_pure_voice": true
+  },
+  "speaker_slot": {
+    "supported_modes": ["video", "prop_centerpiece", "desk_ambient"],
+    "desk_ambient_recommended_max_s": 3.0,
+    "prop_centerpiece_recommended_max_s": 5.0
+  },
+  "platforms": {
+    "cover_ratios": {
+      "landscape_16x9": [1920, 1080],
+      "feed_4x3": [1600, 1200],
+      "vertical_feed_3x4": [1200, 1600],
+      "portrait_9x16": [1080, 1920]
+    },
+    "bilibili_chapter_max_chars": 18,
+    "bilibili_chapter_min_gap_s": 5.0
+  },
+  "qa_gates_r1_to_r7": [
+    "R1: Entrance 0..15f dense contact strip required for animated shots",
+    "R2: Geometric grid/ruler overlay; pure zooms must have 0/0/0/0 edge reversals",
+    "R3: Per-frame luminance envelope & local ROI p10/p50/p99 instead of mean-only",
+    "R4: Every visual claim about reference footage must cite frame number & pixel measurement",
+    "R5: Background/mask scale >= 1.0 across timeline; last animated char >= 0.80 opacity >= 3f before cut",
+    "R6: Optical physical layering (highlight-priority bloom, offline float32 pre-warp, pitch-black panel) over flat CSS masks",
+    "R7: Independent adversarial reviewer inspects final encoded MP4 strips/JSON with veto authority"
+  ]
+}

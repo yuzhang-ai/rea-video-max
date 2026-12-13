@@ -1,0 +1,48 @@
+{
+  "schema_version": "episode_style_card_v1",
+  "episode_id": "example_ep02",
+  "topic": "Example Technical Explainer",
+  "fps": 30,
+  "speaker_slot": {
+    "primary_mode": "video",
+    "fallback_mode": "prop_centerpiece",
+    "short_transition_mode": "desk_ambient",
+    "notes": "Use filmed on-camera or overhead desk hands B-roll when available; otherwise swap to dark-table hero prop centerpiece without touching overlay shots."
+  },
+  "visual_spaces": [
+    {
+      "id": "space_dark_studio",
+      "role": "Opening hook, speaker framing, key contrast turn",
+      "bg_luma_band": "low (25-55)",
+      "optical_rules": ["highlight_priority_bloom_H39", "pitch_black_split_card_H41"]
+    },
+    {
+      "id": "space_paper_evidence",
+      "role": "Primary webpage/paper citations and mechanism progression",
+      "bg_luma_band": "high (140-230)",
+      "optical_rules": ["real_2x_or_4x_cdp_capture", "multiply_highlight_FCF902", "per_shot_optics_only"]
+    },
+    {
+      "id": "space_mechanism_stage",
+      "role": "Stateful object morphing & data bar growth (BC-26)",
+      "bg_luma_band": "mid_or_light",
+      "optical_rules": ["persistent_object_morphing_H06_H07", "opposing_convergence_rail_H42"]
+    }
+  ],
+  "typography_roles_h31": {
+    "hero_assertion": "displaySerif (condensed scaleX 0.72-0.84)",
+    "hero_metric": "condensed heavy (scaleX 0.56-0.66)",
+    "body_caption": "bodyLight / sans (>= 26px info, >= 20px secondary)",
+    "accent_script": "scriptAccent (low-contrast backdrop only)"
+  },
+  "motion_language": {
+    "entrance": "Monotonic single-anchor zoom (H-37), defocus settle (H-29), per-char short vertical rise (H-43)",
+    "mechanism": "Persistent objects morph/split/converge step-by-step with voiceover (BC-26)",
+    "camera": "Hard cuts by default; smooth continuous pan inside same canvas; optical transitions across spaces"
+  },
+  "audio_plan": {
+    "bgm_coverage_target_pct": 35,
+    "bgm_duck_db": 16,
+    "ending_pure_voice_last_line": true
+  }
+}

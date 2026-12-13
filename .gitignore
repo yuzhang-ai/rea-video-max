@@ -1,0 +1,37 @@
+# Python & build artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Remotion / Node / local caches
+.cache/
+.remotion/
+node_modules/
+**/node_modules/
+
+# Local private runs, rendered outputs, copyrighted benchmark videos, auth/cookies & logs
+runs/
+out/
+**/out/
+release_*/
+auth_state/
+cookies*.json
+cookies*.txt
+*_cookies.txt
+*.cookies
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# Historical local study etudes & quarantined legacy v1 kit (read-only locally, excluded from public GitHub)
+etudes/
+**/_deprecated_v1/
+studio_kit/remotion/_deprecated_v1/
