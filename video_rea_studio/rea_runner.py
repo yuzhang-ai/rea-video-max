@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from video_rea_studio.config import Toolchain
+from video_rea_studio.config import REA_VIDEO_INSTALL_HINT, Toolchain, check_rea_video_available
 
 
 @dataclass(frozen=True)
@@ -127,6 +127,13 @@ def run_rea_decompose(
     options: ReaRunOptions | None = None,
 ) -> ReaRunResult:
     """Invoke `rea-video decompose` as an isolated engine and validate `breakdown.json`."""
+    rea_ok, rea_err = check_rea_video_available(toolchain.rea_video_cmd)
+    if not rea_ok:
+        raise RuntimeError(
+            f"rea-video is not available ({rea_err}). {REA_VIDEO_INSTALL_HINT} "
+            "For frame-level analysis without rea-video, run `rea-studio evidence-pack`, "
+            "`rea-studio motion-profile`, or `rea-studio qa-check`."
+        )
     opts = options or ReaRunOptions()
     rea_dir.mkdir(parents=True, exist_ok=True)
     strategy, plan_note = decide_ocr_plan(opts.ocr_mode, duration)

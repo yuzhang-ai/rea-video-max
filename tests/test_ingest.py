@@ -104,3 +104,32 @@ def test_probe_video_locks_native_r_frame_rate_and_flags_vfr(
     assert meta["avg_frame_rate_fps"] == 24.81
     assert abs(meta["fps_vfr_delta"] - 0.19) < 1e-3
     assert meta["vfr_or_rate_mismatch"] is True
+
+
+def test_check_rea_video_available_and_missing_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import sys
+
+    from video_rea_studio.config import check_rea_video_available
+    from video_rea_studio.rea_runner import run_rea_decompose
+
+    ok_missing_exe, err_missing_exe = check_rea_video_available([str(tmp_path / "no_such_rea_video")])
+    assert ok_missing_exe is False
+    assert err_missing_exe is not None
+
+    monkeypatch.setattr("importlib.util.find_spec", lambda name: None)
+    ok_mod, err_mod = check_rea_video_available([sys.executable, "-m", "rea_video"])
+    assert ok_mod is False
+    assert err_mod and "rea_video" in err_mod
+
+    tc = Toolchain(
+        ffmpeg="ffmpeg",
+        ffprobe="ffprobe",
+        rea_video_cmd=[sys.executable, "-m", "rea_video"],
+        rea_models_dir=tmp_path,
+        faster_whisper_python=None,
+        yt_dlp=None,
+        chinese_font=None,
+        proxy_url=None,
+    )
+    with pytest.raises(RuntimeError, match="github.com/JuneYaooo/rea-video"):
+        run_rea_decompose(tmp_path / "demo.mp4", tmp_path / "rea", tc, duration=10.0)

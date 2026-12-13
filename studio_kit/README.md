@@ -1,6 +1,6 @@
-# Video-REA-Studio 可复用生产母版套件（`studio_kit/` · v2.1）
+# 视频制作工具箱
 
-> 面向开源复用的通用、去品牌硬编码生产底座。默认帧率 **30 fps**，所有组件动态读取 `useVideoConfig().fps`，内置底部 **116 px 字幕安全区**、**三模式解耦口播位**（支持真人口播/双手实拍与无口播实物/空镜无缝切换）、**9 套光学与物理运动学原语**、**离线 float32 镜头预畸变**、**分镜哈希缓存渲染器**、**BC-58 背景抖动守卫**与 **CC-BY 自动署名导出**。创作者可将个人频道常量保存在仓外私有 `profile.json`，避免与公开开源仓库耦合。
+从 [5 秒示例](remotion_template/src/Root.tsx) 开始编排镜头，或根据需要单独使用下列脚本。示例需要 Node.js 和 npm，复制时请保留同级的 `remotion_template/` 和 `remotion/`。脚本的输入文件由各期项目提供。
 
 ## 一、目录结构与资产映射
 
@@ -25,13 +25,15 @@
 
 ## 二、快速上手命令
 
-### 1. 初始化独立 Remotion 工程（30 fps 默认）
+### 1. 预览 Remotion 示例（默认 30 fps）
 ```powershell
 cd studio_kit/remotion_template
-npm install
+npm ci
 npm run typecheck
 npm run dev
 ```
+
+以下命令均从仓库根目录执行。请替换示例网址、素材路径和分镜文件。
 
 ### 2. 2×/4× 真网页净图 + DOM 词边界坐标采集
 ```powershell

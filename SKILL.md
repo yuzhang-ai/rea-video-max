@@ -9,6 +9,26 @@ description: End-to-end open-source video reverse-engineering, 30 fps Remotion p
 
 ---
 
+## 0. 环境安装与依赖自检（Agent 首次接手必读）
+
+```bash
+# 1. 安装核心包与测试依赖（装完即可直接运行 evidence-pack / motion-profile / qa-check / release-pack）
+pip install -e ".[dev]"
+
+# 2. 若需运行完整整片拆解（analyze / account --analyze-samples），安装外部开源引擎 rea-video：
+pip install "git+https://github.com/JuneYaooo/rea-video.git"
+# 或指向本机已安装的 rea-video 可执行文件：
+# export REA_VIDEO_BIN=/path/to/rea-video   (PowerShell: $env:REA_VIDEO_BIN="...")
+
+# 3. 若需抓取抖音/B 站在线链接或账号主页，安装浏览器与下载扩展：
+pip install -e ".[browser]"
+
+# 4. 运行自检，查看 capabilities.full_analyze 是否为 true（缺失时会明确提示安装命令）：
+rea-studio doctor
+```
+
+---
+
 ## 1. 快速命令（三段飞轮）
 
 ```bash
@@ -53,7 +73,14 @@ rea-studio release-pack "<video.mp4>" --timeline "<timeline.json>" --covers "<co
 
 ---
 
-## 2. 双输出目录契约（Stage 1 · 人机严格分离）
+## 2. 给创作者看的交付映射与双输出目录契约（Stage 1 · 人机严格分离）
+
+### 向创作者汇报的 4 项人话交付（不向用户堆砌内部工程编号）
+当用户说「用 Video-REA-Studio 拆解一下这个视频」时，Agent 应综合 `human/`、`agent/` 与 `evidence-pack` 产出，向用户整理为以下 4 块可读结果（明确标注 `〔工具测量〕` 与 `〔Agent 判断〕`）：
+- **节奏表**：来自 `agent/03_structure_hook_twist_ending.md` + `agent/02_performance_motion_rhythm.md` + `human/rhythm_atlas.png`（分段起止、切镜与素材/关键词时机）；
+- **音频表**：来自 `agent/02_performance_motion_rhythm.md`（语速、停顿、BGM 进出与能量变化）；
+- **音效表**：来自 `agent/01_assets_and_provenance.md`（SFX 模板时刻）+ `agent/02_performance_motion_rhythm.md`（对应画面动作）；
+- **风格总结**：来自 `agent/00_packaging_cover_title_desc.md`、`agent/01_assets_and_provenance.md` 与 `evidence-pack` 逐帧抽检（构图、配色、排版、叙事与惯用手法）。
 
 ### 单视频输出（`<v2_out_dir>/`）
 - **`human/`（给人看 · 白名单仅限 3 文件，严禁逐字稿与长表）**

@@ -1,11 +1,11 @@
 # Standalone Remotion Episode Template (30 fps Default)
 
-Self-contained Remotion 4.x episode template for `Video-REA-Studio`. Install dependencies once inside this directory (or copy this folder for each new episode) with zero external workspace `node_modules` coupling.
+This five-second Remotion 4.x example imports components from [../remotion/](../remotion/). Keep both directories side by side when copying the example. Install npm dependencies in this directory.
 
 ## Quick Start
 
 ```bash
-npm install
+npm ci
 npm run typecheck
 npm run dev
 ```

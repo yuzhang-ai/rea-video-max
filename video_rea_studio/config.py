@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import importlib.util
 import os
 import shutil
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -75,6 +77,54 @@ def resolve_rea_video_cmd(explicit: str | None = None) -> list[str]:
 
     # Fallback to current Python if rea_video is importable there.
     return [sys.executable, "-m", "rea_video"]
+
+
+REA_VIDEO_INSTALL_HINT = (
+    "Full video analysis requires the external engine rea-video "
+    "(https://github.com/JuneYaooo/rea-video). Install it via "
+    "`pip install git+https://github.com/JuneYaooo/rea-video.git` "
+    "or point `REA_VIDEO_BIN` / `--rea-bin` to an existing `rea-video` executable."
+)
+
+
+def check_rea_video_available(rea_video_cmd: list[str]) -> tuple[bool, str | None]:
+    """Verify whether the resolved `rea-video` command is genuinely executable/importable."""
+    if not rea_video_cmd:
+        return False, "No rea-video command resolved."
+
+    # Pattern 1: `[python_exe, "-m", "rea_video"]`
+    if len(rea_video_cmd) >= 3 and rea_video_cmd[1] == "-m" and rea_video_cmd[2] == "rea_video":
+        py_exe = Path(rea_video_cmd[0])
+        if py_exe.resolve() == Path(sys.executable).resolve():
+            if importlib.util.find_spec("rea_video") is not None:
+                return True, None
+            return False, "No module named 'rea_video' in the active Python environment."
+        if not py_exe.is_file():
+            return False, f"Python executable not found: {py_exe}"
+        try:
+            proc = subprocess.run(
+                [str(py_exe), "-c", "import rea_video"],
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=10,
+                check=False,
+            )
+            if proc.returncode == 0:
+                return True, None
+            detail = (proc.stderr or proc.stdout or "").strip().splitlines()
+            return False, detail[-1] if detail else "Unable to import rea_video."
+        except OSError as exc:
+            return False, str(exc)
+
+    # Pattern 2: direct `rea-video` executable
+    exe = rea_video_cmd[0]
+    exe_path = Path(exe)
+    resolved = str(exe_path) if exe_path.is_file() else shutil.which(exe)
+    if not resolved:
+        return False, f"Executable not found: {exe}"
+    return True, None
 
 
 def resolve_faster_whisper_python(explicit: str | None = None) -> str | None:

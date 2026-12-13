@@ -33,7 +33,7 @@ from video_rea_studio.breakdown_packager import (
     render_our_breakdown_v2_markdown,
     save_breakdown_tasks,
 )
-from video_rea_studio.config import discover_toolchain
+from video_rea_studio.config import REA_VIDEO_INSTALL_HINT, check_rea_video_available, discover_toolchain
 from video_rea_studio.craft_forensics import run_craft_scan
 from video_rea_studio.evidence_pack import build_evidence_pack
 from video_rea_studio.ingest import CropRect, IngestResult, prepare_media, probe_video
@@ -113,10 +113,16 @@ def cmd_doctor(args: argparse.Namespace) -> int:
         rea_models=args.rea_models,
         fw_python=args.fw_python,
     )
+    ffmpeg_ok = bool(shutil.which(tc.ffmpeg) or Path(tc.ffmpeg).is_file())
+    ffprobe_ok = bool(shutil.which(tc.ffprobe) or Path(tc.ffprobe).is_file())
+    rea_ok, rea_err = check_rea_video_available(tc.rea_video_cmd)
     report: dict[str, Any] = {
-        "ffmpeg": tc.ffmpeg,
-        "ffprobe": tc.ffprobe,
+        "ffmpeg": tc.ffmpeg if ffmpeg_ok else None,
+        "ffprobe": tc.ffprobe if ffprobe_ok else None,
         "rea_video_cmd": tc.rea_video_cmd,
+        "rea_video_available": rea_ok,
+        "rea_video_error": rea_err,
+        "rea_video_install_hint": None if rea_ok else REA_VIDEO_INSTALL_HINT,
         "rea_models_dir": str(tc.rea_models_dir),
         "rea_models_count": len(list(tc.rea_models_dir.iterdir())) if tc.rea_models_dir.is_dir() else 0,
         "faster_whisper_python": tc.faster_whisper_python,
@@ -124,11 +130,23 @@ def cmd_doctor(args: argparse.Namespace) -> int:
         "douyin_cookies_cached": default_cookies_path("douyin").is_file(),
         "chinese_font": str(tc.chinese_font) if tc.chinese_font else None,
         "proxy_url": tc.proxy_url,
+        "capabilities": {
+            "evidence_pack": ffmpeg_ok and ffprobe_ok,
+            "motion_profile": ffmpeg_ok and ffprobe_ok,
+            "qa_check": ffmpeg_ok and ffprobe_ok,
+            "full_analyze": ffmpeg_ok and ffprobe_ok and rea_ok,
+            "account_scrape": bool(tc.yt_dlp),
+        },
     }
     _print_json(report)
     missing = [k for k in ("ffmpeg", "ffprobe") if not report[k]]
+    if not rea_ok:
+        err_clean = (rea_err or "unavailable").rstrip(".")
+        print(f"[warn] rea-video unavailable: {err_clean}. {REA_VIDEO_INSTALL_HINT}", file=sys.stderr)
     if not tc.chinese_font:
         print("[warn] No CJK TrueType font found; charts will use ASCII fallback font.", file=sys.stderr)
+    if getattr(args, "strict", False) and (missing or not rea_ok):
+        return 1
     return 1 if missing else 0
 
 
@@ -1341,7 +1359,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_doc = sub.add_parser("doctor", help="Check external tools, fonts, GPU ASR runtime, and caches.")
+    p_doc = sub.add_parser("doctor", help="Check external tools, rea-video availability, fonts, GPU ASR runtime, and caches.")
+    p_doc.add_argument("--strict", action="store_true", help="Exit non-zero if rea-video or ffmpeg/ffprobe is missing.")
     p_doc.set_defaults(func=cmd_doctor)
 
     p_ana = sub.add_parser("analyze", help="Run full Stage-1 video reverse-engineering on a video file or URL.")
