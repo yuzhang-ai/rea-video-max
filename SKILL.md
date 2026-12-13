@@ -3,7 +3,7 @@ name: video-rea-studio
 description: End-to-end open-source video reverse-engineering, 30 fps Remotion production kit, and objective QA workbench (v2.1). Covers single-video & account-level deconstruction with Dual-Output separation (`human/` visual atlases + `agent/` engineering blueprints), native-FPS cyan-ruler `evidence-pack`, `motion-profile`, generic 30 fps `studio_kit/` v2 (9 primitives H-34..H-43 + decoupled 3-mode `SpeakerStageSlot`), `qa-check v2` (BC-58 shimmer guard & B3/B4/B5 audio gate), and `release-pack` with CC-BY attribution export.
 ---
 
-# Video-REA-Studio v2.1（逆向拆解 + 30 fps 通用生产底座 + 客观 QA 工作台）
+# rea-video-max / Video-REA-Studio v2.1.1（逆向拆解 + 30 fps 通用生产底座 + 客观 QA 工作台）
 
 > 核心理念：**一个引擎、三段飞轮（拆解取证 → 30 fps 通用生产 → 客观门禁发布）、人机严格分离**——给创作者看的部分极简图谱化（`human/`，不堆文字墙、不塞逐字稿），给生产 Agent 看的部分结构化且完全机读（`agent/`，覆盖包装、素材 BOM、动向转场节奏与叙事结构），全链路严格隔离 **`〔工具测量〕`** 与 **`〔Agent 判断〕`**。
 
